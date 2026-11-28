@@ -5,7 +5,8 @@ import EditJobModal from './EditJobModal';
 
 function App() {
     const [jobs,setJobs] = useState([]);
-    const [editJob,setEditJob]=useState(null)
+
+    const [editJob,setEditJob] =useState(null);
 
     const addNewJob = (job) => {
         setJobs([job,...jobs]);
@@ -24,24 +25,41 @@ function App() {
             console.error("deleting failed",err);
         }
     }
-   
 
-    useEffect(()=> {
 
-        const loadJob = async () =>{
-            try{
-                const res = await fetch("http://localhost:3000/applications");
-                const data = await res.json();
-                setJobs(data);
-            }
-            catch(err){
-                console.error("connection with db had some problems")
-            }
-        };
-        loadJob();
+    const saveEdit = async (newInfo) =>{
 
-    },[])
+        try{
+            const res= await fetch(`http://localhost:3000/applications/${ediJob.id}`,{
+                method:"PATCH",
+                headers:{"Content-type":"application/json"},
+                body:JSON.stringify({info})
 
+
+            });
+
+             const updateJob = await res.json();
+             setJobs(jobs.map((job) => {
+                if(job.id === updateJob.id){
+                    return updateJob;
+                }
+                else{
+                    return job;
+                }
+             }));
+
+             setEditJob(null);
+        }
+
+       
+
+
+        catch (err) {
+            console.error("edit failed", err);
+        }
+    }
+
+    
     const updateStatus = async  (id,newStatus) =>{
 
         if(!id || !newStatus) return;
@@ -76,16 +94,24 @@ function App() {
 
     }
 
-    const saveEdit = async (id,newInfo) => {
 
-        if(!id || !newInfo){
-            return; 
-        }
+   
 
-        const res = await fetch('http://localhost:3000/applciation/${id}',[id]);
+    useEffect(()=> {
 
+        const loadJob = async () =>{
+            try{
+                const res = await fetch("http://localhost:3000/applications");
+                const data = await res.json();
+                setJobs(data);
+            }
+            catch(err){
+                console.error("connection with db had some problems")
+            }
+        };
+        loadJob();
 
-    }
+    },[])
 
 
 
@@ -122,22 +148,14 @@ function App() {
                 <td>{job.applied_on}</td>
                 <td>{job.notes}</td>
                 <td><button onClick={() => deleteJob(job.id)}>delete</button></td>
-                <td><button onClick={ () => setEditJob(job)}>Edit</button></td>
+                <td><button onClick={() => setEditJob(job)}>Edit</button></td>
             </tr>))}
 
         </tbody>
         
-    </table>
+     </table>
 
-    {editJob && (
-        <EditJobModal 
-            job={editJob}
-            onClose={() => setEditJob(null)}
-            onSave={saveEdit} 
-        
-        />
-    )}
-    
+     {editJob && <EditJobModal job={editJob} onClose={() => setEditJob(null)} onSave={saveEdit}/>}
     
     
     </>
