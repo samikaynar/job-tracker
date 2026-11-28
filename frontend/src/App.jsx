@@ -30,13 +30,14 @@ function App() {
     const saveEdit = async (newInfo) =>{
 
         try{
-            const res= await fetch(`http://localhost:3000/applications/${ediJob.id}`,{
+            const res= await fetch(`http://localhost:3000/applications/${editJob.id}`,{
                 method:"PATCH",
                 headers:{"Content-type":"application/json"},
-                body:JSON.stringify({info})
+                body:JSON.stringify({newInfoinfo})
 
 
             });
+            if (!res.ok) return;
 
              const updateJob = await res.json();
              setJobs(jobs.map((job) => {
