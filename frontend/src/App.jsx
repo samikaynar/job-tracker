@@ -1,9 +1,11 @@
 import { useEffect , useState} from 'react'
 import './App.css'
 import JobForm from '../components/JobForm';
+import EditJobModal from './EditJobModal';
 
 function App() {
     const [jobs,setJobs] = useState([]);
+    const [editJob,setEditJob]=useState(null)
 
     const addNewJob = (job) => {
         setJobs([job,...jobs]);
@@ -74,6 +76,17 @@ function App() {
 
     }
 
+    const saveEdit = async (id,newInfo) => {
+
+        if(!id || !newInfo){
+            return; 
+        }
+
+        const res = await fetch('http://localhost:3000/applciation/${id}',[id]);
+
+
+    }
+
 
 
 
@@ -109,11 +122,22 @@ function App() {
                 <td>{job.applied_on}</td>
                 <td>{job.notes}</td>
                 <td><button onClick={() => deleteJob(job.id)}>delete</button></td>
+                <td><button onClick={ () => setEditJob(job)}>Edit</button></td>
             </tr>))}
 
         </tbody>
         
-     </table>
+    </table>
+
+    {editJob && (
+        <EditJobModal 
+            job={editJob}
+            onClose={() => setEditJob(null)}
+            onSave={saveEdit} 
+        
+        />
+    )}
+    
     
     
     </>
