@@ -33,7 +33,7 @@ function App() {
             const res= await fetch(`http://localhost:3000/applications/${editJob.id}`,{
                 method:"PATCH",
                 headers:{"Content-type":"application/json"},
-                body:JSON.stringify({newInfoinfo})
+                body:JSON.stringify(newInfo)
 
 
             });
@@ -130,6 +130,7 @@ function App() {
                 <th>Applied date</th>
                 <th>Notes</th>
                 <th>delete</th>
+                <th>edit</th>
             </tr>
         </thead>
         <tbody>
@@ -146,7 +147,7 @@ function App() {
                         <option value="rejected">Rejected</option>
                     </select>
                 </td>
-                <td>{job.applied_on}</td>
+                <td>{new Date(job.applied_on).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</td>
                 <td>{job.notes}</td>
                 <td><button onClick={() => deleteJob(job.id)}>delete</button></td>
                 <td><button onClick={() => setEditJob(job)}>Edit</button></td>

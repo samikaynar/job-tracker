@@ -182,3 +182,404 @@
     border-right-color: var(--border);
   }
 }
+
+/* ---- Edit job modal ---- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.modal {
+  background: #fff;
+  color: #111;
+  padding: 24px;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal input,
+.modal select {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* ---- Basic look (simple, works in light and dark) ---- */
+#root {
+  padding: 32px 24px;
+  text-align: left;
+}
+
+/* Add-job form (the form that sits directly in the page) */
+#root > form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+#root > form input {
+  flex: 1 1 150px;
+}
+
+/* Inputs, dropdowns, buttons */
+input,
+select {
+  padding: 8px 10px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--text-h);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+button {
+  padding: 8px 14px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--text-h);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+button:hover {
+  background: var(--accent-bg);
+  border-color: var(--accent-border);
+}
+
+button[type="submit"] {
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+button[type="submit"]:hover {
+  filter: brightness(1.1);
+  background: var(--accent);
+}
+
+/* Table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+th {
+  text-align: left;
+  padding: 10px 12px;
+  color: var(--text-h);
+  font-weight: 600;
+  border-bottom: 2px solid var(--border);
+}
+
+td {
+  padding: 10px 12px;
+  color: var(--text-h);
+  border-bottom: 1px solid var(--border);
+  word-break: break-word;
+}
+
+tbody tr:hover {
+  background: var(--accent-bg);
+}
+
+td button {
+  padding: 5px 10px;
+  font-size: 14px;
+}
+
+/* Modal polish (keeps it readable in dark mode too) */
+.modal {
+  box-shadow: var(--shadow);
+}
+
+.modal input,
+.modal select {
+  color: #111;
+  background: #fff;
+  border: 1px solid #ccc;
+}
+
+.modal button:not([type="submit"]) {
+  color: #111;
+  background: #fff;
+  border-color: #ccc;
+}
+
+/* ---- Round 2: a bit more polish ---- */
+body {
+  background: var(--code-bg);
+}
+
+#root {
+  background: var(--bg);
+  padding: 40px 32px;
+}
+
+/* Add-job form as a soft card */
+#root > form {
+  padding: 16px;
+  margin-bottom: 28px;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  align-items: center;
+}
+
+#root > form input {
+  background: var(--bg);
+}
+
+/* Table as a card with rounded corners */
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+thead {
+  background: var(--code-bg);
+}
+
+th {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr {
+  transition: background 0.15s;
+  animation: row-in 0.3s ease both;
+}
+
+@keyframes row-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Status dropdown looks like a small pill */
+td select {
+  padding: 4px 10px;
+  font-size: 14px;
+  border-radius: 999px;
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+  color: var(--text-h);
+  cursor: pointer;
+}
+
+/* Smoother buttons */
+button:active {
+  transform: scale(0.97);
+}
+
+button[type="submit"] {
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+/* Modal: dim background fades in, box pops in */
+.overlay {
+  backdrop-filter: blur(3px);
+  animation: fade-in 0.2s ease;
+}
+
+.modal {
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+  animation: pop-in 0.2s ease;
+}
+
+.modal input,
+.modal select {
+  padding: 10px 12px;
+  font-size: 15px;
+}
+
+.modal input:focus,
+.modal select:focus {
+  outline: 2px solid var(--accent);
+  border-color: var(--accent);
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---- Round 3: add-job form with labels ---- */
+#root > form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 14px 12px;
+  align-items: end;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  text-transform: capitalize;
+}
+
+label input,
+label select {
+  width: 100%;
+  box-sizing: border-box;
+  text-transform: none;
+}
+
+#root > form button[type="submit"] {
+  height: 38px;
+}
+
+/* ---- Round 4: make the add-job form smaller ---- */
+#root > form {
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px 10px;
+  padding: 10px 12px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+}
+
+#root > form label {
+  gap: 2px;
+  font-size: 12px;
+}
+
+#root > form input,
+#root > form select {
+  padding: 5px 8px;
+  font-size: 14px;
+  border-radius: 5px;
+}
+
+#root > form button[type="submit"] {
+  height: auto;
+  padding: 6px 14px;
+  font-size: 14px;
+}
+
+/* ---- Round 5: add-job form stacked, one field per row ---- */
+#root > form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  width: 100%;
+  max-width: 420px;
+  padding: 20px;
+  margin: 0 auto 28px;
+  border-radius: 12px;
+}
+
+#root > form label {
+  gap: 4px;
+  font-size: 13px;
+}
+
+#root > form input,
+#root > form select {
+  padding: 8px 10px;
+  font-size: 15px;
+  border-radius: 6px;
+}
+
+#root > form button[type="submit"] {
+  padding: 10px 14px;
+  font-size: 15px;
+}
+
+/* ---- Round 6: smaller stacked form ---- */
+#root > form {
+  max-width: 300px;
+  padding: 14px;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+#root > form label {
+  gap: 2px;
+  font-size: 12px;
+}
+
+#root > form input,
+#root > form select {
+  padding: 5px 8px;
+  font-size: 13px;
+}
+
+#root > form button[type="submit"] {
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+/* ---- Fix: inputs were stretched tall by an old flex rule ---- */
+#root > form input,
+#root > form select {
+  flex: none;
+  height: auto;
+}
+
+/* ---- Darker background behind the edit modal ---- */
+.overlay {
+  background: rgba(0, 0, 0, 0.8);
+}

@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 
 
 function JobForm({addJob}){
-    const [form,setForm] = useState({company: "" , job_title:"",link:"",notes:""});
+    const [form,setForm] = useState({company: "" , job_title:"",link:"",status:"applied",notes:""});
 
     const handleChange = (e) => {
         
@@ -24,7 +24,7 @@ function JobForm({addJob}){
             if(!res.ok) return;
             const newJob = await res.json();
             addJob(newJob);
-            setForm({company: "" , job_title:"",link:"",notes:""});
+            setForm({company: "" , job_title:"",link:"",status:"applied",notes:""});
         }
         catch(err){
             console.error("job couldn't be saved ",err)
@@ -36,10 +36,27 @@ function JobForm({addJob}){
 
     return (
         <form onSubmit={saveChange}>
+            <label>company name
             <input type="text" name="company" onChange={(handleChange)} value={form.company}/>
+            </label>
+            <label>job title
             <input type="text" name="job_title" onChange={(handleChange)} value={form.job_title} />
-            <input type="text" name="link" onChange={(handleChange)} value={form.link} />
+            </label>
+            <label>link <link rel="stylesheet" href="" />
+            <input type="text" name="link" onChange={handleChange} value={form.link} />
+            </label>
+            <label>status
+            <select name="status" value={form.status} onChange={(handleChange)}>
+                <option value="applied">Applied</option>
+                <option value="interview">Interview</option>
+                <option value="offer">Offer</option>
+                <option value="rejected">Rejected</option>
+            </select>
+            </label>
+            <label>notes
             <input type="text" name="notes" onChange={(handleChange)} value={form.notes}  />
+            </label>
+            
             <button type="submit">save</button>
         </form>
         
