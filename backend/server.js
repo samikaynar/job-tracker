@@ -11,6 +11,7 @@ app.get("/health", (req, res) => {
     res.json({ ok: true });
 });
 
+//SHOW ALL TTHE JOBS
 app.get("/applications", async (req, res) => {
     try {
         const result = await pool.query("SELECT * FROM applications ORDER BY created_at DESC");
@@ -21,6 +22,7 @@ app.get("/applications", async (req, res) => {
     }
 });
 
+//ADD A NEW JOB
 app.post("/applications", async (req, res) => {
     const { company, job_title, link,status, notes } = req.body || {};
     if (!company || !job_title) {
@@ -39,6 +41,7 @@ app.post("/applications", async (req, res) => {
     }
 });
 
+//EDIT JOB
 app.patch("/applications/:id", async (req, res) => {
     const { company, job_title, link, status, notes } = req.body || {};
     const { id } = req.params;
@@ -71,6 +74,8 @@ app.patch("/applications/:id", async (req, res) => {
     }
 });
 
+
+//DELETE JOB
 app.delete("/applications/:id", async (req, res) => {
     const { id } = req.params;
 
