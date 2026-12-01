@@ -1,7 +1,7 @@
 import { useEffect , useState} from 'react'
 import './App.css'
-import JobForm from '../components/JobForm';
-import EditJobModal from './EditJobModal';
+import JobForm from './components/JobForm';
+import EditJobModal from './components/EditJobModal';
 
 function App() {
     const [jobs,setJobs] = useState([]);
