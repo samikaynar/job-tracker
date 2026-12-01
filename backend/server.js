@@ -22,15 +22,15 @@ app.get("/applications", async (req, res) => {
 });
 
 app.post("/applications", async (req, res) => {
-    const { company, job_title, link, notes } = req.body || {};
+    const { company, job_title, link,status, notes } = req.body || {};
     if (!company || !job_title) {
         return res.status(400).json({ error: "company and job_title are required" });
     }
 
     try {
         const result = await pool.query(
-            "INSERT INTO applications (company, job_title, link, notes) VALUES ($1, $2, $3, $4) RETURNING *",
-            [company, job_title, link, notes]
+            "INSERT INTO applications (company, job_title, link,status, notes) VALUES ($1, $2, $3, COALESCE($4, 'applied'), $5) RETURNING *",
+            [company, job_title, link,status, notes]
         );
         res.status(201).json(result.rows[0]);
     } catch (err) {
